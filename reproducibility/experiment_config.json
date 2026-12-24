@@ -1,0 +1,70 @@
+{
+  "milestone6_konfigurasi_eksperimen": {
+    "split": "acak 80/20, random_state=42 (6719 latih, 1680 uji); tuning hanya memakai data latih",
+    "representasi": "B (12 perangkat + hour_sin, hour_cos, weekend = 15 fitur)",
+    "validasi": "5-fold KFold(shuffle=True, random_state=42) pada data latih; praproses di dalam Pipeline",
+    "aturan_seleksi": "lulus bila cluster terkecil >= 5% di setiap lipatan dan kestabilan ARI >= 0.90; urut Silhouette ruang acuan, lalu sd",
+    "ruang_pencarian": {
+      "KMeans": "k 2-6 x skala {standard, log1p_standard, robust}; n_init=100",
+      "GMM": "k 2-6 x covariance_type {full, tied, diag, spherical} x skala; n_init=5, max_iter=300",
+      "Agglomerative": "k 2-6 x linkage {ward, average, complete} x skala"
+    },
+    "model_akhir": {
+      "algoritma": "KMeans",
+      "k": 2,
+      "skala": "standard",
+      "n_init": 100,
+      "random_state": 42,
+      "silhouette_latih": 0.264,
+      "silhouette_uji": 0.252
+    }
+  },
+  "milestone7_ringkasan": {
+    "parameter_model_akhir": {
+      "algoritma": "KMeans",
+      "n_clusters": 2,
+      "n_init": 100,
+      "random_state": 42,
+      "scaler": "StandardScaler",
+      "representasi": "B (12 perangkat + 3 fitur waktu)",
+      "split": "acak 80/20, random_state=42"
+    },
+    "versi_paket": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "scipy": "1.16.3",
+      "kagglehub": "1.0.3"
+    },
+    "sidik_jari_data": 282869332,
+    "bentuk_data_per_jam": [
+      8399,
+      22
+    ],
+    "cek_determinisme_label_identik": true,
+    "jam_bermasalah_persen": 12.58,
+    "ketahanan": {
+      "bootstrap_ari_median": 0.967,
+      "bootstrap_ari_min": 0.239,
+      "random_state_ari_min": 0.999,
+      "derau_sd_ari_rata2_min": [
+        [
+          0.1,
+          0.964,
+          0.959
+        ],
+        [
+          0.25,
+          0.908,
+          0.901
+        ],
+        [
+          0.5,
+          0.659,
+          0.3
+        ]
+      ]
+    }
+  }
+}

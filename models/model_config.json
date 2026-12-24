@@ -1,0 +1,32 @@
+{
+  "project_id": "B04",
+  "model": "K-Means",
+  "representasi": "B (12 perangkat tanpa Garage door + hour_sin, hour_cos, weekend)",
+  "praproses": "StandardScaler dilatih hanya pada data latih",
+  "parameter": {
+    "n_clusters": 2,
+    "n_init": 100,
+    "random_state": 42
+  },
+  "pembagian_data": {
+    "jenis": "acak",
+    "test_size": 0.2,
+    "random_state": 42,
+    "jam_latih": 6719,
+    "jam_uji": 1680
+  },
+  "hasil": {
+    "latih": {
+      "silhouette": 0.264,
+      "davies_bouldin": 2.592,
+      "cluster_kecil_persen": 17.5
+    },
+    "uji": {
+      "silhouette": 0.252,
+      "davies_bouldin": 2.667,
+      "cluster_kecil_persen": 17.1
+    },
+    "jam_bermasalah_persen_seluruh_data": 12.6
+  },
+  "alasan_pemilihan": "Lulus syarat ukuran cluster dan kestabilan, dapat ditafsirkan; kombinasi dengan Silhouette tertinggi (skala Robust, k=2) hanya mendeteksi satu perangkat (Dishwasher)."
+}
